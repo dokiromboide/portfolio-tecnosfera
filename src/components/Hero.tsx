@@ -8,7 +8,7 @@ export function Hero({ onAudit }: { onAudit: (e: React.MouseEvent) => void }) {
     <section className="hero" id="realidad">
       <div className="orbit" aria-hidden="true"></div>
       <div className="wrap">
-        <p className="meta rv">TECNOSFERA — ESTUDIO TECNOLÓGICO <b>// COLOMBIA</b></p>
+        <p className="meta rv">TECNOSFERA — DESARROLLO WEB Y AUTOMATIZACIÓN <b>// COLOMBIA</b></p>
         <h1 className="h1">
           <span className="lm"><span>Cuando la</span></span>
           <span className="lm"><span><em>realidad</em> no alcanza,</span></span>

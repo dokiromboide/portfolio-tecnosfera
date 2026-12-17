@@ -1,6 +1,6 @@
 # Tecnosfera
 
-Sitio de Tecnosfera, estudio tecnológico: servicios, proyectos, cotizador en vivo y contacto.
+Sitio de Tecnosfera, emprendimiento propio de desarrollo web y automatización: servicios, proyectos, cotizador en vivo y contacto.
 Hecho con React + TypeScript + Vite. El HTML se pre-renderiza en el build para que buscadores
 y vistas previas (WhatsApp, LinkedIn) vean el contenido sin ejecutar JavaScript.
 

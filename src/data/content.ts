@@ -128,9 +128,9 @@ export const STEPS = [
 export const ABOUT = {
   name: 'Jesús Manuel Caicedo',
   initials: 'JC',
-  role: 'FUNDADOR · DESARROLLADOR FULL STACK · GESTOR DE PROYECTOS',
+  role: 'DESARROLLADOR FULL STACK · GESTOR DE PROYECTOS',
   paragraphs: [
-    'Soy ingeniero informático en formación y fundé Tecnosfera para que las pymes tengan la misma tecnología que usan las empresas grandes, sin pagar precios de agencia.',
+    'Soy ingeniero informático en formación y Tecnosfera es mi emprendimiento propio. Trabajas directamente conmigo, sin agencia ni intermediarios, para que tu negocio tenga la misma tecnología que usan las empresas grandes sin pagar precios de agencia.',
     'He construido sitios con React y TypeScript para empresas reales, sistemas en Python y FastAPI, y herramientas propias de automatización e inteligencia artificial. Me formé en gerencia de proyectos con el marco PMI, así que cada proyecto tiene alcance, cronograma y entregables claros.',
   ],
   facts: [
