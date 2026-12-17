@@ -53,8 +53,8 @@ export function Header({ activeSection, onCmdOpen }: { activeSection: string; on
           <div className="hdr-r">
             <span className="clk">{time}</span>
             <span className="st"><i className="dot"></i>SYSTEM / ONLINE</span>
-            <button className="cmdk" onClick={onCmdOpen} aria-label="Abrir paleta de comandos">⌘K</button>
-            <button className={`burger ${mnavOpen ? 'open' : ''}`} onClick={() => toggleMnav(!mnavOpen)} aria-label="Menú">
+            <button className="cmdk" onClick={onCmdOpen} aria-label="⌘K — abrir paleta de comandos" title="Paleta de comandos (Ctrl/⌘ + K)">⌘K</button>
+            <button className={`burger ${mnavOpen ? 'open' : ''}`} onClick={() => toggleMnav(!mnavOpen)} aria-label={mnavOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={mnavOpen} aria-controls="mnav">
               <span></span><span></span>
             </button>
           </div>

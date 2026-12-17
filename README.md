@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Tecnosfera
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio de Tecnosfera, estudio tecnológico: servicios, proyectos, cotizador en vivo y contacto.
+Hecho con React + TypeScript + Vite. El HTML se pre-renderiza en el build para que buscadores
+y vistas previas (WhatsApp, LinkedIn) vean el contenido sin ejecutar JavaScript.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # servidor local
+npm run build    # build de producción en dist/ (incluye pre-render, robots.txt y sitemap.xml)
+npm run preview  # sirve dist/ para revisarlo
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+La URL pública del sitio se define en `.env` (`VITE_SITE_URL`). Se usa para la URL canónica,
+Open Graph, robots.txt y sitemap.xml. Si cambias de dominio, cambia solo esa línea.
+
+## Despliegue en Cloudflare Pages (plan gratuito)
+
+1. En el panel de Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
+2. Elige el repositorio `portfolio-tecnosfera` y la rama `main`.
+3. Configuración de build:
+   - Framework preset: **Vite** (o ninguno)
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Variable de entorno: `NODE_VERSION` = `22`
+4. Nombre del proyecto: `tecnosfera` → el sitio queda en `https://tecnosfera.pages.dev`.
+   Si ese nombre está ocupado, Cloudflare asigna otro; actualiza `VITE_SITE_URL` en `.env`.
+
+Cada push a `main` publica automáticamente. Las ramas generan vistas previas.
+
+`public/_headers` define las cabeceras de seguridad (CSP, HSTS, etc.) y la caché larga de `/assets/`.
+
+## Formulario de contacto
+
+Envía con EmailJS (`src/config.ts`). La plantilla de EmailJS debe usar las variables
+`{{name}}`, `{{email}}`, `{{message}}` y `{{service}}`. Si el envío falla, el formulario ofrece
+WhatsApp y el correo directo, así el mensaje no se pierde.
+
+Recomendado en el panel de EmailJS: **Account → Security → Allowed origins** con el dominio del sitio,
+para que nadie más use tus claves públicas.
