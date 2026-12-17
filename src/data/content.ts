@@ -101,13 +101,13 @@ export const PROJECTS: Project[] = [
   {
     tag: 'PROYECTO PROPIO · AUTOMATIZACIÓN',
     name: 'Automatización de SIM cards',
-    problem: 'Legalizar cerca de 500 SIM prepago a nombre de cada usuario final se hacía a mano, celular por celular: número, formulario, datos de la cédula y PIN por SMS.',
+    problem: 'Legalizar cerca de 500 SIM prepago se hacía a mano, celular por celular: obtener el número, llenar el formulario del operador y confirmar el PIN por SMS.',
     solution: 'Un programa en Node.js sin dependencias que controla teléfonos Android por USB (adb): lee los datos de un CSV, obtiene el número por USSD, llena el formulario de legalización en la app del operador, valida el PIN y reintenta hasta confirmar cada línea.',
     tech: ['NODE.JS', 'ADB', 'ANDROID', 'USSD', 'CSV'],
     result: 'Unas 70 SIM legalizadas por hora con 4 celulares en paralelo, con 42 pruebas automáticas que respaldan el flujo.',
   },
   {
-    tag: 'CLIENTE · SITIO CORPORATIVO',
+    tag: 'EXPERIENCIA LABORAL · SITIO CORPORATIVO',
     name: 'Sitio web para una constructora',
     problem: 'La empresa necesitaba mostrar sus proyectos y noticias con una imagen profesional.',
     solution: 'Sitio con página de inicio, secciones de proyectos y noticias y diseño responsive, entregado con documentación técnica.',

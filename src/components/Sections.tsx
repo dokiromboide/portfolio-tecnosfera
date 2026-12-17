@@ -12,7 +12,7 @@ export function Projects() {
       <div className="wrap">
         <div className="sec-h rv"><span className="sec-n">( 02 )</span><span className="scr">PROYECTOS</span></div>
         <h2 className="h2 rv">Lo que ya construí.</h2>
-        <p className="sec-p rv">Proyectos propios y de clientes. Cada uno con la misma estructura: el problema, la solución, la tecnología y el resultado.</p>
+        <p className="sec-p rv">Proyectos propios y de mi experiencia laboral. Cada uno con la misma estructura: el problema, la solución, la tecnología y el resultado.</p>
 
         <div className="casos">
           {PROJECTS.map((p, i) => (
