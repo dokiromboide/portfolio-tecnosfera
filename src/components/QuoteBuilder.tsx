@@ -112,7 +112,7 @@ export function QuoteBuilder({ onSendToContact }: { onSendToContact: (msg: strin
                   <div className="qz-opts">
                     {COMPLEX.map(c => (
                       <button key={c.v} className={`qz-opt ${d.complex === c.v ? 'sel' : ''}`} onClick={() => select('complex', c.v)}>
-                        <b>NIVEL {c.l}</b><small>{c.s}</small>
+                        <b>COMPLEJIDAD {c.l}</b><small>{c.s}</small>
                         <span className="mtr">{[1, 2, 3].map(k => <i key={k} className={k <= c.m ? 'f' : ''}></i>)}</span>
                       </button>
                     ))}
