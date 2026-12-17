@@ -10,7 +10,7 @@ export function Projects() {
   return (
     <section id="proyectos">
       <div className="wrap">
-        <div className="sec-h rv"><span className="sec-n">( 03 )</span><span className="scr">PROYECTOS</span></div>
+        <div className="sec-h rv"><span className="sec-n">( 02 )</span><span className="scr">PROYECTOS</span></div>
         <h2 className="h2 rv">Lo que ya construí.</h2>
         <p className="sec-p rv">Proyectos propios y de clientes. Cada uno con la misma estructura: el problema, la solución, la tecnología y el resultado.</p>
 
@@ -43,7 +43,7 @@ export function Process() {
     <section id="proceso">
       <div className="wrap proc-grid">
         <div className="proc-left">
-          <div className="sec-h rv"><span className="sec-n">( 04 )</span><span className="scr">CÓMO TRABAJO</span></div>
+          <div className="sec-h rv"><span className="sec-n">( 03 )</span><span className="scr">CÓMO TRABAJO</span></div>
           <h2 className="h2 rv">De la idea<br/>al sistema.</h2>
           <p className="sec-p rv">Cuatro pasos, sin sorpresas. Entiendo el problema antes de decidir qué construir, y elijo la tecnología según el proyecto, no al revés.</p>
         </div>
@@ -67,7 +67,7 @@ export function About() {
       <div className="wrap">
         <div className="nos-grid">
           <div className="nos-left">
-            <div className="sec-h rv"><span className="sec-n">( 05 )</span><span className="scr">QUIÉN ESTÁ DETRÁS</span></div>
+            <div className="sec-h rv"><span className="sec-n">( 04 )</span><span className="scr">QUIÉN ESTÁ DETRÁS</span></div>
             <h2 className="h2 rv">Hola, soy<br/><span className="cy">Jesús.</span></h2>
             <div className="who rv">
               <span className="who-av" aria-hidden="true">{ABOUT.initials}</span>
@@ -103,7 +103,7 @@ export function Faq() {
     <section id="preguntas">
       <div className="wrap faq-grid">
         <div>
-          <div className="sec-h rv"><span className="sec-n">( 07 )</span><span className="scr">PREGUNTAS</span></div>
+          <div className="sec-h rv"><span className="sec-n">( 06 )</span><span className="scr">PREGUNTAS</span></div>
           <h2 className="h2 rv">Antes de<br/>escribirme.</h2>
           <p className="sec-p rv">Lo que casi todos preguntan. Si tu duda no está aquí, escríbeme por WhatsApp.</p>
         </div>

@@ -29,7 +29,7 @@ export function Solutions({ onCotizar, onAudit }: { onCotizar: (id: ServiceId) =
       </div>
       <div className="wrap sol-grid">
         <div className="sol-left">
-          <div className="sec-h rv"><span className="sec-n">( 02 )</span><span className="scr">SERVICIOS</span></div>
+          <div className="sec-h rv"><span className="sec-n">( 01 )</span><span className="scr">SERVICIOS</span></div>
           <h2 className="h2 rv">Servicios<br/>y precios.</h2>
           <p className="sec-p rv">Precios de referencia en pesos colombianos. El valor final depende del alcance y queda por escrito antes de empezar.</p>
           <div className="sol-read rv" aria-live="polite">

@@ -1,5 +1,5 @@
 /* ============================================================
-   Hero — "Cuando la realidad no alcanza, creamos lo que sigue"
+   Hero — "Cuando la realidad no alcanza, construyo lo que sigue"
    + tick marquee + scrollcue
    ============================================================ */
 
@@ -12,7 +12,7 @@ export function Hero({ onAudit }: { onAudit: (e: React.MouseEvent) => void }) {
         <h1 className="h1">
           <span className="lm"><span>Cuando la</span></span>
           <span className="lm"><span><em>realidad</em> no alcanza,</span></span>
-          <span className="lm"><span className="cy">creamos lo que sigue.</span></span>
+          <span className="lm"><span className="cy">construyo lo que sigue.</span></span>
         </h1>
         <p className="lead rv" style={{ ['--d' as any]: '.15s' }}>
           Páginas web, tiendas online, automatización y SEO local para pymes en Colombia y otros países. Precios claros, entregas cada semana y todo queda a tu nombre.
@@ -28,7 +28,7 @@ export function Hero({ onAudit }: { onAudit: (e: React.MouseEvent) => void }) {
         </div>
       </div>
       <div className="hero-side" aria-hidden="true">
-        <span>01 SERVICIOS</span><span>02 PROYECTOS</span><span>03 CONTACTO</span>
+        <span>01 SERVICIOS</span><span>02 PROYECTOS</span><span>07 CONTACTO</span>
       </div>
       <div className="scrollcue" aria-hidden="true">DESLIZA PARA VER MÁS<i></i></div>
       <div className="tick" aria-hidden="true">

@@ -8,14 +8,14 @@ import { useEffect, useRef, useState } from 'react'
 interface Cmd { n: string; t: string; a: () => void }
 
 const SECTIONS = [
-  { id: 'realidad', label: 'IR — INICIO', n: '01' },
-  { id: 'servicios', label: 'IR — SERVICIOS Y PRECIOS', n: '02' },
-  { id: 'proyectos', label: 'IR — PROYECTOS', n: '03' },
-  { id: 'proceso', label: 'IR — CÓMO TRABAJO', n: '04' },
-  { id: 'nosotros', label: 'IR — SOBRE MÍ', n: '05' },
-  { id: 'cotizador', label: 'IR — COTIZADOR', n: '06' },
-  { id: 'preguntas', label: 'IR — PREGUNTAS FRECUENTES', n: '07' },
-  { id: 'contacto', label: 'IR — CONTACTO', n: '08' },
+  { id: 'realidad', label: 'IR — INICIO', n: '00' },
+  { id: 'servicios', label: 'IR — SERVICIOS Y PRECIOS', n: '01' },
+  { id: 'proyectos', label: 'IR — PROYECTOS', n: '02' },
+  { id: 'proceso', label: 'IR — CÓMO TRABAJO', n: '03' },
+  { id: 'nosotros', label: 'IR — SOBRE MÍ', n: '04' },
+  { id: 'cotizador', label: 'IR — COTIZADOR', n: '05' },
+  { id: 'preguntas', label: 'IR — PREGUNTAS FRECUENTES', n: '06' },
+  { id: 'contacto', label: 'IR — CONTACTO', n: '07' },
 ]
 
 export function CommandPalette({ open, onClose, onNavigate, onAction }: {

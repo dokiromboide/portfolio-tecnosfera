@@ -144,7 +144,7 @@ export const ABOUT = {
 
 /* ---------------- Preguntas frecuentes ---------------- */
 export const FAQ = [
-  { q: '¿Cuánto tarda una página web?', a: 'Una landing está lista en 2 a 4 semanas; un sitio de varias secciones o una tienda, entre 4 y 8. El plazo exacto queda escrito en la propuesta.' },
+  { q: '¿Cuánto tarda una página web?', a: 'Una landing o un sitio de hasta 5 secciones está listo en 2 a 4 semanas; una tienda online, entre 4 y 8. El plazo exacto queda escrito en la propuesta.' },
   { q: '¿Cómo se paga?', a: 'Se acuerda por escrito antes de empezar. Lo normal es un anticipo y el resto por entregas, a medida que apruebas cada avance.' },
   { q: '¿Quién paga el hosting y el dominio?', a: 'Tú, como cliente. El hosting y el dominio se contratan a tu nombre y los pagas directamente al proveedor, así siempre son tuyos. Yo te recomiendo la opción que mejor se ajuste a tu proyecto y te ayudo a configurarla; ese costo no está incluido en el precio del desarrollo.' },
   { q: '¿Puedo hacer cambios después de la entrega?', a: 'Sí, el código y los accesos son tuyos. Si quieres que yo haga los cambios, se cotizan y cobran aparte (o con el plan de soporte mensual). También puedes contratar a otra persona con conocimientos de ingeniería que lea el código y los haga. Eso sí: si los cambios posteriores a la entrega no los hago yo, no me hago responsable de fallas, daños o pérdidas que causen.' },

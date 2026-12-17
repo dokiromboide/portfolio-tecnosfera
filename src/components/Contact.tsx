@@ -65,7 +65,7 @@ export function Contact({ prefill }: { prefill: { msg: string; service: string; 
     <section id="contacto">
       <div className="wrap con-grid">
         <div className="con-left">
-          <div className="sec-h rv"><span className="sec-n">( 08 )</span><span className="scr">CONTACTO</span></div>
+          <div className="sec-h rv"><span className="sec-n">( 07 )</span><span className="scr">CONTACTO</span></div>
           <h2 className="h2 rv">Entremos en la<br/><span className="cy">Tecnosfera.</span></h2>
           <p className="sec-p rv">Cuéntame qué necesitas y te respondo en 24 a 72 horas. Si es tu primera vez, pide la auditoría gratis.</p>
           <div style={{ marginTop: '34px' }} className="rv">
@@ -97,7 +97,7 @@ export function Contact({ prefill }: { prefill: { msg: string; service: string; 
           </div>
           <div className={`fld ${errs.msg ? 'err' : ''}`}>
             <label htmlFor="fMsg">DESCRIBE EL PROBLEMA REAL</label>
-            <textarea id="fMsg" required aria-invalid={!!errs.msg} placeholder="Cuéntanos qué está frenando tu negocio…" value={msg} onChange={e => setMsg(e.target.value)}></textarea>
+            <textarea id="fMsg" required aria-invalid={!!errs.msg} placeholder="Cuéntame qué está frenando tu negocio…" value={msg} onChange={e => setMsg(e.target.value)}></textarea>
           </div>
           <div className="hp" aria-hidden="true">
             <label htmlFor="fWeb">No llenar</label>

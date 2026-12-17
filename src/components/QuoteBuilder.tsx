@@ -89,7 +89,7 @@ export function QuoteBuilder({ onSendToContact, preset }: { onSendToContact: (ms
   return (
     <section id="cotizador">
       <div className="wrap">
-        <div className="sec-h rv"><span className="sec-n">( 06 )</span><span className="scr">COTIZADOR</span><span className="sec-m">06 PASOS · PRECIO ORIENTATIVO EN COP</span></div>
+        <div className="sec-h rv"><span className="sec-n">( 05 )</span><span className="scr">COTIZADOR</span><span className="sec-m">06 PASOS · PRECIO ORIENTATIVO EN COP</span></div>
         <h2 className="h2 rv">¿Qué necesitas<br/><em>construir?</em></h2>
         <p className="sec-p rv">Responde 6 preguntas y recibe un rango de precio y tiempo en pesos colombianos. Es orientativo: el valor final queda por escrito después del diagnóstico.</p>
         <div className="qz">

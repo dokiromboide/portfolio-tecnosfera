@@ -17,9 +17,9 @@ function useClock() {
 const NAV_ITEMS = [
   { href: '#servicios', num: '01', label: 'SERVICIOS' },
   { href: '#proyectos', num: '02', label: 'PROYECTOS' },
-  { href: '#nosotros', num: '03', label: 'SOBRE MÍ' },
-  { href: '#cotizador', num: '04', label: 'COTIZADOR' },
-  { href: '#contacto', num: '05', label: 'CONTACTO' },
+  { href: '#nosotros', num: '04', label: 'SOBRE MÍ' },
+  { href: '#cotizador', num: '05', label: 'COTIZADOR' },
+  { href: '#contacto', num: '07', label: 'CONTACTO' },
 ]
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
