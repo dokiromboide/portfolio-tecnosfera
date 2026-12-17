@@ -17,6 +17,7 @@ export function Contact({ prefillMsg }: { prefillMsg: string | null }) {
   const [trap, setTrap] = useState('')
   const [errs, setErrs] = useState<Record<string, boolean>>({})
   const [lastPrefill, setLastPrefill] = useState<string | null>(null)
+  const [errDetail, setErrDetail] = useState('')
   const okRef = useRef<HTMLDivElement>(null)
 
   // Prefill desde el cotizador (solo cuando llega un mensaje nuevo)
@@ -50,7 +51,11 @@ export function Contact({ prefillMsg }: { prefillMsg: string | null }) {
         { publicKey: EMAILJS.publicKey },
       )
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      // Detalle técnico para diagnosticar (visible solo con ?debug en la URL)
+      const e2 = err as { status?: number; text?: string; message?: string }
+      setErrDetail(`${e2?.status ?? ''} ${e2?.text ?? e2?.message ?? String(err)}`.trim())
+      console.error('EmailJS', err)
       setStatus('error')
     }
     setTimeout(() => okRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
@@ -119,6 +124,9 @@ export function Contact({ prefillMsg }: { prefillMsg: string | null }) {
                 <h3>// LA SEÑAL NO SALIÓ</h3>
                 <p>No pudimos enviar el formulario. Tu mensaje no se perdió: envíalo por WhatsApp con un clic o escríbenos a <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
                 <a className="btn btn-a sm" href={waHref} target="_blank" rel="noopener noreferrer">ENVIAR POR WHATSAPP →</a>
+                {errDetail && typeof location !== 'undefined' && location.search.includes('debug') && (
+                  <p><small>DETALLE: {errDetail}</small></p>
+                )}
               </div>
             )}
           </div>
