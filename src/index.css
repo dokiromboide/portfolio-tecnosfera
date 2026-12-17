@@ -1,11 +1,11 @@
 /* ================= BASE ================= */
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --ink:#f1edfb; --mut:#a49bc4; --dim:#6f6690;
+  --ink:#f1edfb; --mut:#a49bc4; --dim:#857ca8;
   --cy:#5ef2d4; --mag:#ff3d9a; --vio:#a78bfa; --amb:#ffb35c;
   --line:rgba(167,139,250,.16); --line2:rgba(167,139,250,.34);
   --panel:rgba(16,7,36,.6); --solid:#0e0524;
-  --disp:'Unbounded',sans-serif; --body:'Space Grotesk',sans-serif; --mono:'JetBrains Mono',monospace;
+  --disp:'Unbounded Variable','Unbounded',sans-serif; --body:'Space Grotesk Variable','Space Grotesk',sans-serif; --mono:'JetBrains Mono Variable','JetBrains Mono',monospace;
 }
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:#050113;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:clip}
@@ -93,7 +93,7 @@ html:not(.js) #boot{display:none}
 .nav a.on{color:var(--ink)}
 .nav a.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
 .hdr-r{display:flex;align-items:center;gap:16px;margin-left:auto}
-.nav + .hdr-r{margin-left:0}
+@media(min-width:901px){.nav + .hdr-r{margin-left:0}}
 .clk{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.1em}
 .st{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mut)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:pulse 1.8s infinite;flex:none}
@@ -466,3 +466,8 @@ footer{border-top:1px solid var(--line);padding:74px 0 40px;background:linear-gr
   .clk{display:none}
   .door{flex-direction:column;align-items:flex-start}
 }
+
+/* Campo trampa anti-spam del formulario */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* En móvil el aviso de "desliza" se montaba sobre los datos del hero */
+@media(max-width:700px),(max-height:760px){.scrollcue{display:none}}

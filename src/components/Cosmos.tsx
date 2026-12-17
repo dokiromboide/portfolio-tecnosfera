@@ -43,7 +43,7 @@ export function Cosmos() {
     if (!cx) return
 
     const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2)
 
     let W = 0, H = 0, CX = 0, CY = 0
     let progress = 0, smoothProgress = 0
@@ -185,11 +185,11 @@ export function Cosmos() {
         const al = tw * p.z * inten
         cx.globalAlpha = al
         cx.fillStyle = `rgb(${p.color[0]},${p.color[1]},${p.color[2]})`
-        const sz = p.size * (0.65 + 0.35 * inten)
+        const sz = Math.max(0.1, p.size * (0.65 + 0.35 * inten))
         cx.beginPath(); cx.arc(px, py, sz, 0, 7); cx.fill()
         if (i % 5 === 0 && inten > 0.20) {
           cx.globalAlpha = al * 0.08
-          cx.beginPath(); cx.arc(px, py, sz * 5 * inten, 0, 7); cx.fill()
+          cx.beginPath(); cx.arc(px, py, Math.max(0, sz * 5 * inten), 0, 7); cx.fill()
         }
       }
       cx.globalAlpha = 1
@@ -257,7 +257,8 @@ export function Cosmos() {
         const p = proj[i]
         const depthAlpha = (0.35 + 0.65 * (p.z + 1) / 2)
         const na = depthAlpha * baseOpacity
-        const ns = (1.5 + (p.z + 1) * 1.2) * (0.5 + 0.5 * inten)
+        // Nunca negativo: un radio < 0 lanza excepción en canvas y congela la animación
+        const ns = Math.max(0.1, (1.5 + (p.z + 1) * 1.2) * (0.5 + 0.5 * inten))
         cx.globalAlpha = na
         if (p.z > 0) {
           cx.fillStyle = `rgb(${SPHERE_COLORS.cyan.join(',')})`
@@ -373,23 +374,51 @@ export function Cosmos() {
       drawParts(t)
       drawSphere(t)
       applyShards()
-      if (!RM) requestAnimationFrame(loop)
+      if (!RM && !stopped && !document.hidden) raf = requestAnimationFrame(loop)
     }
 
-    const onResize = () => sizeBg()
+    // En móvil la barra del navegador cambia el alto al hacer scroll: solo recalculamos si cambia el ancho
+    let resizeT = 0, lastW = window.innerWidth
+    const onResize = () => {
+      clearTimeout(resizeT)
+      resizeT = window.setTimeout(() => {
+        if (window.innerWidth === lastW && Math.abs(window.innerHeight - H) < 160) return
+        lastW = window.innerWidth
+        sizeBg()
+      }, 150)
+    }
     const onMouse = (e: MouseEvent) => {
       mouseX = (e.clientX - CX) / CX * 90
       mouseY = (e.clientY - CY) / CY * 90
     }
 
+    let raf = 0
+    let stopped = false
+    // Pausa la animación cuando la pestaña no está visible (ahorra batería/CPU)
+    const onVisibility = () => {
+      if (!document.hidden && !RM && !stopped) { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop) }
+    }
+
     window.addEventListener('resize', onResize)
     window.addEventListener('mousemove', onMouse)
-    sizeBg(); initShards()
-    if (RM) loop(0); else requestAnimationFrame(loop)
+    document.addEventListener('visibilitychange', onVisibility)
+    // Arranca el fondo después del primer pintado para no bloquear la carga
+    const start = () => {
+      if (stopped) return
+      sizeBg()
+      if (RM) loop(0); else raf = requestAnimationFrame(loop)
+    }
+    const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, o?: { timeout: number }) => number)
+    const startId = ric ? ric(start, { timeout: 1200 }) : window.setTimeout(start, 200)
 
     return () => {
+      stopped = true
+      clearTimeout(resizeT)
+      cancelAnimationFrame(raf)
+      if (ric) (window as any).cancelIdleCallback(startId); else clearTimeout(startId)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('mousemove', onMouse)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 
