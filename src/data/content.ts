@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     result: 'Unas 70 SIM legalizadas por hora con 4 celulares en paralelo, con 42 pruebas automáticas que respaldan el flujo.',
   },
   {
-    tag: 'EXPERIENCIA LABORAL · SITIO CORPORATIVO',
+    tag: 'CLIENTE · SITIO CORPORATIVO',
     name: 'Sitio web para una constructora',
     problem: 'La empresa necesitaba mostrar sus proyectos y noticias con una imagen profesional.',
     solution: 'Sitio con página de inicio, secciones de proyectos y noticias y diseño responsive, entregado con documentación técnica.',
