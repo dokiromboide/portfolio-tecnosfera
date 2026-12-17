@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SERVICES, formatCOP } from '../data/content'
 
 /* ============================================================
    QuoteBuilder — cotizador de 6 pasos
@@ -8,12 +9,8 @@ import { useState } from 'react'
 const STEPS = ['¿QUÉ NECESITAS?', '¿QUÉ TAN COMPLEJO ES?', '¿QUÉ CARACTERÍSTICAS?', '¿CUÁL ES TU PRESUPUESTO?', '¿CUÁNDO LO NECESITAS?', 'ESTIMACIÓN / CONTACTO']
 
 const NEEDS = [
-  { v: 'web', c: 'WEB', l: 'DESARROLLO WEB', s: 'Sitio o plataforma digital' },
-  { v: 'app', c: 'APP', l: 'APLICACIÓN', s: 'Producto digital a medida' },
-  { v: 'auto', c: 'AUT', l: 'AUTOMATIZACIÓN', s: 'Procesos que trabajan solos' },
-  { v: 'sistema', c: 'SYS', l: 'SISTEMA A MEDIDA', s: 'Software interno de operación' },
-  { v: 'infra', c: 'INF', l: 'INFRAESTRUCTURA', s: 'Hosting, deploy, estabilidad' },
-  { v: 'soporte', c: 'SOP', l: 'SOPORTE', s: 'Mantenimiento y evolución' },
+  ...SERVICES.map(sv => ({ v: sv.id as string, c: sv.code, l: sv.name.toUpperCase(), s: sv.pitch })),
+  { v: 'nose', c: '???', l: 'AÚN NO LO SÉ', s: 'Tengo un problema, pero no sé qué solución necesito.' },
 ]
 
 const COMPLEX = [
@@ -22,32 +19,45 @@ const COMPLEX = [
   { v: 'alta', l: 'ALTA', s: 'Hay procesos, roles y datos en juego.', m: 3 },
 ]
 
-const FEATURES = ['DISEÑO UI A MEDIDA', 'BACKEND / API', 'PANEL DE ADMINISTRACIÓN', 'PAGOS EN LÍNEA', 'INTEGRACIONES EXTERNAS', 'BASE DE DATOS', 'AUTENTICACIÓN DE USUARIOS', 'CONTENIDO MULTIIDIOMA']
-const BUDGETS = ['AÚN NO LO SÉ', '< USD 1K', 'USD 1K – 5K', 'USD 5K – 15K', '> USD 15K']
+const FEATURES = ['PANEL PARA EDITAR CONTENIDO', 'PAGOS EN LÍNEA', 'BLOG O NOTICIAS', 'INICIO DE SESIÓN DE USUARIOS', 'INTEGRACIÓN CON CRM O WHATSAPP', 'BASE DE DATOS', 'VERSIÓN EN INGLÉS', 'REPORTES O DASHBOARD']
+const BUDGETS = ['AÚN NO LO SÉ', 'MENOS DE $1.000.000', '$1.000.000 – $3.000.000', '$3.000.000 – $8.000.000', 'MÁS DE $8.000.000']
 const TIMES = ['URGENTE — MENOS DE 1 MES', 'PRONTO — 1 A 3 MESES', 'FLEXIBLE — ESTE AÑO', 'SIN FECHA DEFINIDA']
 
 interface QzData { need: string | null; complex: string | null; features: Record<string, boolean>; budget: string | null; timeline: string | null }
 
 const needLabel = (v: string | null) => { const n = NEEDS.find(x => x.v === v); return n ? n.l : '—' }
 
+const round50k = (n: number) => Math.round(n / 50000) * 50000
+
 function estimate(d: QzData) {
-  const BASE: Record<string, number> = { web: 34, app: 48, auto: 26, sistema: 52, infra: 30, soporte: 14 }
-  const WK: Record<string, [number, number]> = { web: [3, 6], app: [6, 12], auto: [2, 5], sistema: [6, 14], infra: [2, 6], soporte: [1, 3] }
-  const MUL: Record<string, number> = { baja: 1, media: 1.55, alta: 2.3 }
-  const m = d.complex ? MUL[d.complex] : 1
-  const score = Math.round((BASE[d.need || ''] || 30) * m + Object.keys(d.features).length * 7)
-  const tier = score < 70 ? 'BASE' : score < 130 ? 'AVANZADO' : 'COMPLEJO'
-  const wk = WK[d.need || ''] || [2, 6]
-  const w0 = Math.max(1, Math.round(wk[0] * m * 0.9))
-  const w1 = Math.max(w0 + 1, Math.round(wk[1] * m * 1.1))
-  return { score, tier, w0, w1 }
+  const sv = SERVICES.find(x => x.id === d.need)
+  const RANGE: Record<string, [number, number]> = { baja: [1, 1.3], media: [1.5, 2.2], alta: [2.5, 3.5] }
+  const [mLo, mHi] = RANGE[d.complex || 'baja']
+  const nf = Object.keys(d.features).length
+  const extra = 1 + nf * 0.12
+  if (!sv) return null
+  const lo = round50k(sv.priceFrom * mLo * extra)
+  const hi = round50k(sv.priceFrom * mHi * extra)
+  const monthly = sv.unit !== ''
+  // el tiempo crece más despacio que el precio
+  const w0 = monthly ? 0 : Math.max(1, Math.round(sv.weeks[0] * (1 + (mLo - 1) * 0.5)))
+  const w1 = monthly ? 0 : Math.max(w0 + 1, Math.round(sv.weeks[1] * (1 + (mHi - 1) * 0.5) * (1 + nf * 0.05)))
+  const tier = mHi < 1.5 ? 'BASE' : mHi < 3 ? 'AVANZADO' : 'COMPLEJO'
+  return { lo, hi, monthly, w0, w1, tier }
 }
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
-export function QuoteBuilder({ onSendToContact }: { onSendToContact: (msg: string) => void }) {
+export function QuoteBuilder({ onSendToContact, preset }: { onSendToContact: (msg: string, service: string) => void; preset: string | null }) {
   const [step, setStep] = useState(0)
   const [d, setD] = useState<QzData>({ need: null, complex: null, features: {}, budget: null, timeline: null })
+
+  // Si llega un servicio desde la sección Servicios, se preselecciona
+  const [lastPreset, setLastPreset] = useState<string | null>(null)
+  if (preset && preset !== lastPreset) {
+    setLastPreset(preset)
+    setD({ need: preset.split(':')[0], complex: null, features: {}, budget: null, timeline: null })
+    setStep(1)
+  }
 
   const canNext = step === 0 ? !!d.need : step === 1 ? !!d.complex : true
 
@@ -69,16 +79,19 @@ export function QuoteBuilder({ onSendToContact }: { onSendToContact: (msg: strin
 
   const sendToContact = () => {
     const feats = Object.keys(d.features)
-    const msg = `SEÑAL DESDE EL COTIZADOR\nNECESIDAD: ${needLabel(d.need)}\nCOMPLEJIDAD: ${(d.complex || '—').toUpperCase()}\nCARACTERÍSTICAS: ${feats.length ? feats.join(', ') : '—'}\nPRESUPUESTO: ${d.budget || '—'}\nTIEMPO: ${d.timeline || '—'}`
-    onSendToContact(msg)
+    const est = estimate(d)
+    const price = est ? `${formatCOP(est.lo)} – ${formatCOP(est.hi)}${est.monthly ? ' / mes' : ''}` : 'Por definir en la auditoría'
+    const msg = `Hola, usé el cotizador del sitio:\n• Necesidad: ${needLabel(d.need)}\n• Complejidad: ${(d.complex || '—')}\n• Características: ${feats.length ? feats.join(', ').toLowerCase() : '—'}\n• Presupuesto: ${d.budget || '—'}\n• Tiempo: ${d.timeline || '—'}\n• Estimación: ${price}`
+    const sv = SERVICES.find(x => x.id === d.need)
+    onSendToContact(msg, sv ? sv.name : 'Auditoría web gratuita')
   }
 
   return (
     <section id="cotizador">
       <div className="wrap">
-        <div className="sec-h rv"><span className="sec-n">( 08 )</span><span className="scr">COTIZADOR</span><span className="sec-m">CONFIGURADOR / 06 PASOS · ESTIMACIÓN ORIENTATIVA</span></div>
+        <div className="sec-h rv"><span className="sec-n">( 06 )</span><span className="scr">COTIZADOR</span><span className="sec-m">06 PASOS · PRECIO ORIENTATIVO EN COP</span></div>
         <h2 className="h2 rv">¿Qué necesitas<br/><em>construir?</em></h2>
-        <p className="sec-p rv">Responde 6 preguntas. Al final recibes una estimación orientativa de alcance, tiempo y esfuerzo.</p>
+        <p className="sec-p rv">Responde 6 preguntas y recibe un rango de precio y tiempo en pesos colombianos. Es orientativo: el valor final queda por escrito después del diagnóstico.</p>
         <div className="qz">
           <aside className="qz-rail" aria-label="Progreso del cotizador">
             <ol id="qzRail">
@@ -95,7 +108,7 @@ export function QuoteBuilder({ onSendToContact }: { onSendToContact: (msg: strin
               {step === 0 && (
                 <>
                   <p className="qz-title">// 01 — ¿QUÉ NECESITAS?</p>
-                  <p className="qz-sub">Elige el frente de trabajo. Esto define la base del sistema.</p>
+                  <p className="qz-sub">Elige lo que más se parece a lo que buscas.</p>
                   <div className="qz-opts">
                     {NEEDS.map(n => (
                       <button key={n.v} className={`qz-opt ${d.need === n.v ? 'sel' : ''}`} onClick={() => select('need', n.v)}>
@@ -157,25 +170,30 @@ export function QuoteBuilder({ onSendToContact }: { onSendToContact: (msg: strin
                 const feats = Object.keys(d.features)
                 return (
                   <>
-                    <p className="qz-title">// 06 — ESTIMACIÓN DEL SISTEMA</p>
-                    <p className="qz-sub">Lectura orientativa generada por el configurador. No es un precio: es un mapa.</p>
-                    <div className="qz-tier">
-                      <div><b>NIVEL DE SISTEMA</b><strong>{est.tier}</strong></div>
-                      <div><b>TIEMPO APROXIMADO</b><strong>{est.w0}–{est.w1} SEM</strong></div>
-                      <div><b>ÍNDICE DE ESFUERZO</b><strong>{est.score} PTS</strong></div>
-                    </div>
-                    <div className="qz-meter"><i style={{ width: clamp(est.score / 2.2, 4, 100) + '%' }}></i></div>
+                    <p className="qz-title">// 06 — TU ESTIMACIÓN</p>
+                    {est ? (
+                      <>
+                        <p className="qz-sub">Rango orientativo según lo que marcaste. El precio final se define en el diagnóstico, sin compromiso.</p>
+                        <div className="qz-tier">
+                          <div><b>PRECIO ESTIMADO</b><strong>{formatCOP(est.lo)} – {formatCOP(est.hi)}{est.monthly ? ' / MES' : ''}</strong></div>
+                          <div><b>{est.monthly ? 'MODALIDAD' : 'TIEMPO APROXIMADO'}</b><strong>{est.monthly ? 'MENSUAL' : `${est.w0}–${est.w1} SEMANAS`}</strong></div>
+                          <div><b>NIVEL</b><strong>{est.tier}</strong></div>
+                        </div>
+                      </>
+                    ) : (
+                      <p className="qz-sub">Cuando aún no sabes qué solución necesitas, lo mejor es empezar por la <b className="cy">auditoría gratis</b>: reviso tu caso y te digo qué haría y cuánto costaría.</p>
+                    )}
                     <div className="qz-sum">
                       <div><span>NECESIDAD</span><b>{needLabel(d.need)}</b></div>
                       <div><span>COMPLEJIDAD</span><b>{d.complex ? d.complex.toUpperCase() : '—'}</b></div>
-                      <div><span>CARACTERÍSTICAS</span><b>{feats.length ? feats.length + ' MÓDULOS' : '—'}</b></div>
+                      <div><span>CARACTERÍSTICAS</span><b>{feats.length ? feats.length + ' EXTRA' : '—'}</b></div>
                       <div><span>PRESUPUESTO</span><b>{d.budget || '—'}</b></div>
                       <div><span>TIEMPO</span><b>{d.timeline || '—'}</b></div>
                     </div>
                     <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
                       <button className="btn-acc" id="qzSend" onClick={sendToContact}>Enviar a contacto →</button>
                     </div>
-                    <p className="qz-disc">// EL ALCANCE REAL SE DEFINE EN UNA SESIÓN DE DIAGNÓSTICO. SIN COMPROMISO.</p>
+                    <p className="qz-disc">// PRECIOS DE REFERENCIA EN PESOS COLOMBIANOS. NO INCLUYEN DOMINIO PROPIO NI PASARELA DE PAGO.</p>
                   </>
                 )
               })()}

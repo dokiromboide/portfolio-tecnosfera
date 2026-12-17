@@ -8,15 +8,14 @@ import { useEffect, useRef, useState } from 'react'
 interface Cmd { n: string; t: string; a: () => void }
 
 const SECTIONS = [
-  { id: 'realidad', label: 'IR — REALIDAD (INICIO)', n: '01' },
-  { id: 'problema', label: 'IR — EL PROBLEMA', n: '02' },
-  { id: 'soluciones', label: 'IR — SOLUCIONES', n: '03' },
-  { id: 'proyectos', label: 'IR — PROYECTOS', n: '04' },
-  { id: 'proceso', label: 'IR — PROCESO', n: '05' },
-  { id: 'tecnologia', label: 'IR — TECNOLOGÍA', n: '06' },
-  { id: 'nosotros', label: 'IR — NOSOTROS', n: '07' },
-  { id: 'cotizador', label: 'IR — COTIZADOR / INICIAR PROYECTO', n: '08' },
-  { id: 'contacto', label: 'IR — CONTACTO', n: '09' },
+  { id: 'realidad', label: 'IR — INICIO', n: '01' },
+  { id: 'servicios', label: 'IR — SERVICIOS Y PRECIOS', n: '02' },
+  { id: 'proyectos', label: 'IR — PROYECTOS', n: '03' },
+  { id: 'proceso', label: 'IR — CÓMO TRABAJO', n: '04' },
+  { id: 'nosotros', label: 'IR — SOBRE MÍ', n: '05' },
+  { id: 'cotizador', label: 'IR — COTIZADOR', n: '06' },
+  { id: 'preguntas', label: 'IR — PREGUNTAS FRECUENTES', n: '07' },
+  { id: 'contacto', label: 'IR — CONTACTO', n: '08' },
 ]
 
 export function CommandPalette({ open, onClose, onNavigate, onAction }: {

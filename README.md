@@ -41,3 +41,14 @@ WhatsApp y el correo directo, así el mensaje no se pierde.
 
 Recomendado en el panel de EmailJS: **Account → Security → Allowed origins** con el dominio del sitio,
 para que nadie más use tus claves públicas.
+
+## Contenido y precios
+
+Todo el texto editable (servicios, precios, proyectos, pasos, perfil y preguntas frecuentes) está en
+`src/data/content.ts`. Si cambias un precio, actualiza también el bloque JSON-LD de `index.html`.
+
+Los precios "desde" se fijaron por debajo de las referencias del mercado colombiano (consultadas en diciembre de 2026):
+- Landing $1,5–3,5 M y web corporativa $4–9 M en agencias; precios publicados desde $350.000 ([Cangrejo Digital](https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/)).
+- Tienda online $7–18 M en agencias; publicados desde $1,8 M (misma fuente).
+- SEO local $1–3 M/mes; planes publicados desde $650.000/mes ([Cangrejo Digital](https://cangrejodigital.com/seo/cuanto-cuesta-seo-colombia/)).
+- Mantenimiento básico $150.000–300.000/mes ([Cangrejo Digital](https://cangrejodigital.com/diseno-web/costo-mantenimiento-web-colombia/)).

@@ -3,20 +3,21 @@ import { Cosmos, Cursor } from './components/Cosmos'
 import { Boot } from './components/Boot'
 import { Header, Rail, ScrollProgress } from './components/Header'
 import { CommandPalette } from './components/CommandPalette'
-import { Hero, FractureStrip, Problem } from './components/Hero'
+import { Hero } from './components/Hero'
 import { Solutions } from './components/Solutions'
-import { Projects, Process, Technology, About } from './components/Sections'
+import { Projects, Process, About, Faq } from './components/Sections'
 import { QuoteBuilder } from './components/QuoteBuilder'
 import { Contact, Footer } from './components/Contact'
 import { useReveal, useActiveSection, useProcFill } from './hooks/useTecnosfera'
 import { CONTACT } from './config'
 
-const ALL_SECTIONS = ['realidad', 'problema', 'soluciones', 'proyectos', 'proceso', 'tecnologia', 'nosotros', 'cotizador', 'contacto']
+const ALL_SECTIONS = ['realidad', 'servicios', 'proyectos', 'proceso', 'nosotros', 'cotizador', 'preguntas', 'contacto']
 
 export default function App() {
   const [booting, setBooting] = useState(true)
   const [cmdOpen, setCmdOpen] = useState(false)
-  const [prefillMsg, setPrefillMsg] = useState<string | null>(null)
+  const [prefill, setPrefill] = useState<{ msg: string; service: string; n: number } | null>(null)
+  const [quotePreset, setQuotePreset] = useState<string | null>(null)
 
   const activeSection = useActiveSection(ALL_SECTIONS)
   useReveal()
@@ -41,23 +42,31 @@ export default function App() {
     setCmdOpen(false)
     if (action === 'wa') window.open(`https://wa.me/${CONTACT.whatsapp}`, '_blank')
     else if (action === 'li') window.open(CONTACT.linkedin, '_blank')
-    else if (action === 'aud') {
-      const el = document.getElementById('cotizador')
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }
+    else if (action === 'aud') askAudit()
   }
 
-  // Cotizar desde Solutions → prefill contact
-  const onCotizar = (_need: string) => {
-    const el = document.getElementById('cotizador')
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
-  // QuoteBuilder → enviar a contacto
-  const onSendToContact = (msg: string) => {
-    setPrefillMsg(msg)
-    const el = document.getElementById('contacto')
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  // Auditoría gratis → contacto con el servicio ya elegido
+  const askAudit = (e?: React.MouseEvent) => {
+    e?.preventDefault()
+    setPrefill(p => ({ msg: '', service: 'Auditoría web gratuita', n: (p?.n || 0) + 1 }))
+    scrollTo('contacto')
+  }
+
+  // Cotizar desde Servicios → cotizador con el servicio preseleccionado
+  const onCotizar = (id: string) => {
+    setQuotePreset(id + ':' + Date.now())
+    scrollTo('cotizador')
+  }
+
+  // Cotizador → contacto con el resumen escrito
+  const onSendToContact = (msg: string, service: string) => {
+    setPrefill(p => ({ msg, service, n: (p?.n || 0) + 1 }))
+    scrollTo('contacto')
   }
 
   // CMD keyboard shortcut
@@ -100,16 +109,14 @@ export default function App() {
 
       {/* Main content */}
       <main id="contenido">
-        <Hero />
-        <FractureStrip />
-        <Problem />
-        <Solutions onCotizar={onCotizar} />
+        <Hero onAudit={askAudit} />
+        <Solutions onCotizar={onCotizar} onAudit={askAudit} />
         <Projects />
         <Process />
-        <Technology />
         <About />
-        <QuoteBuilder onSendToContact={onSendToContact} />
-        <Contact prefillMsg={prefillMsg} />
+        <QuoteBuilder onSendToContact={onSendToContact} preset={quotePreset} />
+        <Faq />
+        <Contact prefill={prefill} />
       </main>
 
       <Footer />
