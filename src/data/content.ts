@@ -24,7 +24,7 @@ export const SERVICES: Service[] = [
     name: 'Página web',
     tag: 'WEB',
     pitch: 'Tu negocio presentable y fácil de encontrar: rápida en el celular, con WhatsApp y formulario de contacto.',
-    includes: ['Landing o sitio de hasta 5 secciones', 'Diseño a medida, no plantilla', 'Formulario y botón de WhatsApp', 'SEO básico y vista previa al compartir', 'Publicación gratis en Cloudflare'],
+    includes: ['Landing o sitio de hasta 5 secciones', 'Diseño a medida, no plantilla', 'Formulario y botón de WhatsApp', 'SEO básico y vista previa al compartir', 'Te ayudo a publicarlo en el hosting que elijas'],
     priceFrom: 900000,
     unit: '',
     weeks: [2, 4],
@@ -56,7 +56,7 @@ export const SERVICES: Service[] = [
     code: 'SEO',
     name: 'SEO local y Google Maps',
     tag: 'MARKETING',
-    pitch: 'Que te encuentren cuando buscan lo que vendes en tu ciudad.',
+    pitch: 'Que te encuentren cuando buscan lo que vendes en tu zona.',
     includes: ['Perfil de Google Business optimizado', 'Palabras clave locales', 'Mejoras técnicas al sitio', 'Informe mensual en lenguaje claro'],
     priceFrom: 500000,
     unit: '/ mes',
@@ -101,10 +101,10 @@ export const PROJECTS: Project[] = [
   {
     tag: 'PROYECTO PROPIO · AUTOMATIZACIÓN',
     name: 'Automatización de SIM cards',
-    problem: 'Gestionar SIM cards una por una era un trabajo manual, lento y propenso a errores.',
-    solution: 'Un flujo automatizado que ejecuta las tareas repetitivas y deja registro de cada operación.',
-    tech: ['PYTHON', 'AUTOMATIZACIÓN'],
-    result: 'Un proceso de horas convertido en una tarea que corre sola.',
+    problem: 'Legalizar cerca de 500 SIM prepago a nombre de cada usuario final se hacía a mano, celular por celular: número, formulario, datos de la cédula y PIN por SMS.',
+    solution: 'Un programa en Node.js sin dependencias que controla teléfonos Android por USB (adb): lee los datos de un CSV, obtiene el número por USSD, llena el formulario de legalización en la app del operador, valida el PIN y reintenta hasta confirmar cada línea.',
+    tech: ['NODE.JS', 'ADB', 'ANDROID', 'USSD', 'CSV'],
+    result: 'Unas 70 SIM legalizadas por hora con 4 celulares en paralelo, con 42 pruebas automáticas que respaldan el flujo.',
   },
   {
     tag: 'CLIENTE · SITIO CORPORATIVO',
@@ -138,7 +138,7 @@ export const ABOUT = {
     { k: 'GESTIÓN', v: 'Diplomado en Gerencia de Proyectos (PMI) · Pontificia Universidad Javeriana' },
     { k: 'IA', v: 'Bootcamp en Inteligencia Artificial · Talento Tech' },
     { k: 'STACK', v: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL' },
-    { k: 'UBICACIÓN', v: 'Colombia · trabajo remoto con todo el país' },
+    { k: 'UBICACIÓN', v: 'Colombia · trabajo remoto con clientes de cualquier país' },
   ],
 }
 
@@ -146,8 +146,8 @@ export const ABOUT = {
 export const FAQ = [
   { q: '¿Cuánto tarda una página web?', a: 'Una landing está lista en 2 a 4 semanas; un sitio de varias secciones o una tienda, entre 4 y 8. El plazo exacto queda escrito en la propuesta.' },
   { q: '¿Cómo se paga?', a: 'Se acuerda por escrito antes de empezar. Lo normal es un anticipo y el resto por entregas, a medida que apruebas cada avance.' },
-  { q: '¿Tengo que pagar hosting cada mes?', a: 'En la mayoría de sitios no: los publico en Cloudflare, que es gratis para páginas como estas. Solo pagas el dominio propio (.com o .co) si lo quieres, directamente al proveedor y a tu nombre.' },
-  { q: '¿Puedo hacer cambios después?', a: 'Sí. El código y los accesos son tuyos. Puedes pedir ajustes puntuales o tomar el plan de soporte mensual.' },
-  { q: '¿Trabajas solo con negocios de tu ciudad?', a: 'No. Trabajo de forma remota con negocios de toda Colombia; las reuniones son por videollamada o WhatsApp.' },
+  { q: '¿Quién paga el hosting y el dominio?', a: 'Tú, como cliente. El hosting y el dominio se contratan a tu nombre y los pagas directamente al proveedor, así siempre son tuyos. Yo te recomiendo la opción que mejor se ajuste a tu proyecto y te ayudo a configurarla; ese costo no está incluido en el precio del desarrollo.' },
+  { q: '¿Puedo hacer cambios después de la entrega?', a: 'Sí, el código y los accesos son tuyos. Si quieres que yo haga los cambios, se cotizan y cobran aparte (o con el plan de soporte mensual). También puedes contratar a otra persona con conocimientos de ingeniería que lea el código y los haga. Eso sí: si los cambios posteriores a la entrega no los hago yo, no me hago responsable de fallas, daños o pérdidas que causen.' },
+  { q: '¿Trabajas solo con negocios en Colombia?', a: 'No. Estoy en Colombia, pero trabajo de forma remota con clientes de cualquier país. Las reuniones son por videollamada o WhatsApp.' },
   { q: '¿La auditoría gratis tiene letra pequeña?', a: 'No. Te envío un informe corto con lo que encontré y lo que haría. Si quieres que lo haga yo, te paso una propuesta; si no, el informe es tuyo igual.' },
 ]

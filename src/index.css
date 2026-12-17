@@ -494,7 +494,7 @@ h3{text-wrap:balance}
 @media(max-width:900px){.caso{position:relative;margin-bottom:18px}}
 @media(max-width:560px){.stamp{position:static;display:inline-block;transform:none;margin-bottom:16px}}
 /* Logotipo grande del pie: escala con el texto y no se sale de la pantalla */
-.f-word{max-width:100%;overflow:hidden}
+.f-word{max-width:100%;overflow:hidden;font-size:min(9.6vw,8rem);letter-spacing:0;padding:0 4px}
 .f-word .logo-o{width:.82em;height:.82em;flex:none}
 /* En pantallas táctiles no hay teclado: sin atajo ⌘K ni ayudas de teclado */
 @media(pointer:coarse){.cmdk,.f-hint{display:none}}

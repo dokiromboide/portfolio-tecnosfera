@@ -15,7 +15,7 @@ export function Hero({ onAudit }: { onAudit: (e: React.MouseEvent) => void }) {
           <span className="lm"><span className="cy">creamos lo que sigue.</span></span>
         </h1>
         <p className="lead rv" style={{ ['--d' as any]: '.15s' }}>
-          Páginas web, tiendas online, automatización y SEO local para pymes en Colombia. Precios claros, entregas cada semana y todo queda a tu nombre.
+          Páginas web, tiendas online, automatización y SEO local para pymes en Colombia y otros países. Precios claros, entregas cada semana y todo queda a tu nombre.
         </p>
         <div className="cta rv" style={{ ['--d' as any]: '.25s' }}>
           <a className="btn btn-a" href="#contacto" onClick={onAudit}>PIDE TU AUDITORÍA GRATIS <span>→</span></a>

@@ -193,7 +193,7 @@ export function QuoteBuilder({ onSendToContact, preset }: { onSendToContact: (ms
                     <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
                       <button className="btn-acc" id="qzSend" onClick={sendToContact}>Enviar a contacto →</button>
                     </div>
-                    <p className="qz-disc">// PRECIOS DE REFERENCIA EN PESOS COLOMBIANOS. NO INCLUYEN DOMINIO PROPIO NI PASARELA DE PAGO.</p>
+                    <p className="qz-disc">// PRECIOS DE REFERENCIA EN PESOS COLOMBIANOS. NO INCLUYEN HOSTING, DOMINIO NI PASARELA DE PAGO.</p>
                   </>
                 )
               })()}

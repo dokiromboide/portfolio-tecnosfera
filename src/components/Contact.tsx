@@ -72,7 +72,7 @@ export function Contact({ prefill }: { prefill: { msg: string; service: string; 
             <div className="con-row"><span>CANAL DIRECTO</span><a href={WA} target="_blank" rel="noopener noreferrer">WHATSAPP +57 315 406 8410</a></div>
             <div className="con-row"><span>RED PROFESIONAL</span><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div>
             <div className="con-row"><span>TIEMPO DE RESPUESTA</span><b style={{ fontWeight: 500 }}>24 – 72 HORAS</b></div>
-            <div className="con-row"><span>COBERTURA</span><b style={{ fontWeight: 500 }}>TODA COLOMBIA · REMOTO</b></div>
+            <div className="con-row"><span>COBERTURA</span><b style={{ fontWeight: 500 }}>CUALQUIER PAÍS · REMOTO</b></div>
           </div>
           <div className="con-btns rv">
             <a className="btn btn-a" href={WA} target="_blank" rel="noopener noreferrer">WHATSAPP DIRECTO</a>
