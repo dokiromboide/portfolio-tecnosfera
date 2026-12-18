@@ -15,11 +15,11 @@ function useClock() {
 }
 
 const NAV_ITEMS = [
-  { href: '#soluciones', num: '01', label: 'SOLUCIONES' },
+  { href: '#servicios', num: '01', label: 'SERVICIOS' },
   { href: '#proyectos', num: '02', label: 'PROYECTOS' },
-  { href: '#proceso', num: '03', label: 'PROCESO' },
-  { href: '#nosotros', num: '04', label: 'NOSOTROS' },
-  { href: '#contacto', num: '05', label: 'CONTACTO' },
+  { href: '#nosotros', num: '04', label: 'SOBRE MÍ' },
+  { href: '#cotizador', num: '05', label: 'COTIZADOR' },
+  { href: '#contacto', num: '07', label: 'CONTACTO' },
 ]
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -52,7 +52,7 @@ export function Header({ activeSection, onCmdOpen }: { activeSection: string; on
           </nav>
           <div className="hdr-r">
             <span className="clk">{time}</span>
-            <span className="st"><i className="dot"></i>SYSTEM / ONLINE</span>
+            <span className="st"><i className="dot"></i>DISPONIBLE PARA PROYECTOS</span>
             <button className="cmdk" onClick={onCmdOpen} aria-label="⌘K — abrir paleta de comandos" title="Paleta de comandos (Ctrl/⌘ + K)">⌘K</button>
             <button className={`burger ${mnavOpen ? 'open' : ''}`} onClick={() => toggleMnav(!mnavOpen)} aria-label={mnavOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={mnavOpen} aria-controls="mnav">
               <span></span><span></span>
@@ -70,7 +70,7 @@ export function Header({ activeSection, onCmdOpen }: { activeSection: string; on
           </a>
         ))}
         <div className="m-meta">
-          <span>SYSTEM / ONLINE</span><span>CO / 2026</span><span>{time}</span>
+          <span>TECNOSFERA</span><span>COLOMBIA</span><span>{time}</span>
         </div>
       </div>
     </>
@@ -78,14 +78,13 @@ export function Header({ activeSection, onCmdOpen }: { activeSection: string; on
 }
 
 const RAIL_SECTIONS = [
-  { id: 'realidad', label: 'REALIDAD' },
-  { id: 'problema', label: 'FRACTURA' },
-  { id: 'soluciones', label: 'SOLUCIONES' },
+  { id: 'realidad', label: 'INICIO' },
+  { id: 'servicios', label: 'SERVICIOS' },
   { id: 'proyectos', label: 'PROYECTOS' },
-  { id: 'proceso', label: 'PROCESO' },
-  { id: 'tecnologia', label: 'TECNOLOGÍA' },
-  { id: 'nosotros', label: 'NOSOTROS' },
+  { id: 'proceso', label: 'CÓMO TRABAJO' },
+  { id: 'nosotros', label: 'SOBRE MÍ' },
   { id: 'cotizador', label: 'COTIZADOR' },
+  { id: 'preguntas', label: 'PREGUNTAS' },
   { id: 'contacto', label: 'CONTACTO' },
 ]
 

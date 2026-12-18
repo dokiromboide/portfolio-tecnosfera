@@ -494,7 +494,7 @@ h3{text-wrap:balance}
 @media(max-width:900px){.caso{position:relative;margin-bottom:18px}}
 @media(max-width:560px){.stamp{position:static;display:inline-block;transform:none;margin-bottom:16px}}
 /* Logotipo grande del pie: escala con el texto y no se sale de la pantalla */
-.f-word{max-width:100%;overflow:hidden}
+.f-word{max-width:100%;overflow:hidden;font-size:min(9.6vw,8rem);letter-spacing:0;padding:0 4px}
 .f-word .logo-o{width:.82em;height:.82em;flex:none}
 /* En pantallas táctiles no hay teclado: sin atajo ⌘K ni ayudas de teclado */
 @media(pointer:coarse){.cmdk,.f-hint{display:none}}
@@ -509,3 +509,28 @@ h3{text-wrap:balance}
 @media(max-width:700px){.f-word{font-size:clamp(1.6rem,8.4vw,9.2rem);letter-spacing:0}}
 /* Notas y párrafos en mono: tamaño de lectura y menos espaciado */
 .caso-note,.team-note,.sol-left p.mono,.proc-left p.mono{font-size:12.5px !important;letter-spacing:.08em !important;line-height:1.6}
+
+/* ---- Contenido 2026-12: servicios con precio, sobre mí y preguntas ---- */
+button.sol-ph-head{width:100%;background:none;border:none;color:inherit;text-align:left;cursor:pointer;padding:0;font:inherit}
+.sol-ph-price{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--cy);white-space:nowrap}
+.sr-price{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.sr-price b{font-family:var(--disp);font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:700;letter-spacing:0;color:var(--ink);margin:0 4px}
+.door .btn{flex:none}
+@media(max-width:640px){.door{flex-direction:column;align-items:flex-start}}
+.caso-link{margin-top:22px;display:inline-flex}
+.who{display:flex;align-items:center;gap:16px;margin:26px 0 6px}
+.who-av{width:64px;height:64px;flex:none;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:22px;color:var(--cy);border:1px solid var(--cy);background:radial-gradient(circle at 30% 30%,rgba(94,242,212,.18),transparent 70%)}
+.who strong{display:block;font-family:var(--disp);font-size:18px;font-weight:600}
+.who div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mut);margin-top:4px}
+.prin .prin-v{color:var(--ink);font-size:15.5px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,5vw,70px);align-items:start}
+@media(max-width:920px){.faq-grid{grid-template-columns:1fr}}
+.faq{border-top:1px solid var(--line)}
+.faq-i{border-bottom:1px solid var(--line)}
+.faq-i h3{margin:0}
+.faq-i button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:none;color:var(--ink);text-align:left;cursor:pointer;padding:22px 0;font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.35}
+.faq-i button i{font-style:normal;font-family:var(--mono);color:var(--cy);font-size:20px;transition:transform .3s;flex:none}
+.faq-i.open button i{transform:rotate(45deg)}
+.faq-i button:hover span{color:var(--cy)}
+.faq-a{padding:0 0 22px}
+.faq-a p{color:var(--mut);font-size:15.5px;max-width:620px}

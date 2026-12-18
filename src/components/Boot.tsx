@@ -106,7 +106,7 @@ export function Boot({ onDone }: { onDone: () => void }) {
   return (
     <div ref={ref} id="boot" role="status" aria-label="Cargando Tecnosfera" onClick={finish}>
       <div className="boot-in">
-        <div className="boot-logo">TECNOSFERA OS — v2.6 <span>// CO-2026</span></div>
+        <div className="boot-logo">TECNOSFERA OS <span>// COLOMBIA</span></div>
         <div id="bootLines"></div>
         <div className="boot-bar"><i id="bootBar"></i></div>
         <button id="bootSkip" onClick={handleSkip}>OMITIR →</button>
